@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rest Parameter / Rest Operator</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Rest Parameter (...)
+            // Note :: can't set first and between 
+
+            function city(val){
+                return val;
+            }
+
+            console.log(city()); // undifined
+            console.log(city('Yangon')); // Yangon
+            console.log(city('Yangon','Mandalay','Bago')); // Yangon 
+
+            function country(...val){
+                return val;
+            }
+
+            console.log(country()); // []
+            console.log(country('Myanmar')); // ['Myanmar']
+            console.log(country('Myanmar','Thailand','Indonesia')); // ['Myanmar', 'Thailand', 'Indonesia'] 
+
+
+            function place(location,...vals){
+                // return location;
+                return vals;
+            }
+
+            console.log(place()); // []
+            console.log(place('Chaungtar')); // ['Chaungtar']
+            console.log(place('Chaungtar','Ngapali','Ngwesaung')); // ['Ngapali', 'Ngwesaung']
+
+
+            function getinfo(first,last,...cities){
+                console.log("This is first name = ", first);
+                console.log("This is first last = ", last);
+                console.log("This is first cities = ", cities.join(', '));
+            }
+
+            getinfo();
+            getinfo('aung','kyaw','yangon');
+            getinfo('su','yee','yangon','myanmar','asia'); 
+
+
+            function sumresult(...nums){
+
+                let total = 0;
+
+                for(const num of nums){
+                    total += num;
+                }
+
+                return total;
+            }
+
+            console.log(sumresult(10,20,30,40,50)); // 150
+
+            function totalresult(...nums){
+                const total = nums.reduce((total,curr)=>total+curr,0);
+                return total;
+            }
+            
+            console.log(totalresult(10,20,30,40,50)); //150
+
+        </script>
+    </body>
+</html>

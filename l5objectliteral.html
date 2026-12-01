@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Object Literal</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // => Object 
+
+            let person1 = {
+                name:"Aung Aung",
+                age:20,
+                gender:"male"
+            };
+
+            console.log(person1);
+            console.log(person1.name);  // Aung Aung
+            console.log(person1['name']); // Aung Aung
+
+            person1.city = "Yangon";
+            console.log(person1); //{name: 'Aung Aung', age: 20, gender: 'male', city: 'Yangon'}
+
+            let person2 = person1;
+            console.log(person2); //{name: 'Aung Aung', age: 20, gender: 'male', city: 'Yangon'}
+
+            // when added or update , it is effect on person1 
+            person2.hobby = "sport"; // added 
+            person2.age = 30; // update 
+            console.log(person2); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+            console.log(person1); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+
+            let person3 = Object.freeze(person1); // writeable = disable , unutible
+            console.log(person3); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+
+            person3.phone = "09123456";
+            person3.age = 40;
+            console.log(person3); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+            console.log(person1); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+            console.log(person2); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
+            console.log(person3.name);  // Aung Aung
+            console.log(person3['name']); // Aung Aung
+
+            const employees = {
+                name : "yu yu",
+                position : "Graphic Designer",
+                salary : 700000
+            };
+
+            console.log(employees.name);
+            console.log(employees.position);
+            console.log(employees.salary);
+
+            // Object destructuring
+            const {name,salary,position} = employees;
+            console.log(name);
+            console.log(salary);
+            console.log(position);
+
+
+            const employers = {
+                fullname : "Thuzar Aung",
+                company : "ABC Co.,Ltd",
+                address : "Yangon",
+                posts : {
+                    officestaff : {
+                        gender : "Female",
+                        salary : 600000
+                    },
+                    driver : {
+                        gender : "Male",
+                        salary : 400000
+                    },
+                },
+                links:{
+                    social:{
+                        gmail :"hr@gmail.com",
+                        facebook : "https://facebook.com/abccompany"
+                    }
+                }
+            };
+
+            const {fullname,address,company,posts} = employers;
+
+            console.log(fullname);
+            console.log(company);
+            console.log(address);
+            console.log(posts.officestaff.gender,posts["officestaff"]["salary"]); // Female 600000
+            console.log(posts.driver.gender,posts.driver["salary"]); // Male 400000
+
+            // Rename or Alias 
+            const {gmail:email,facebook:media} = employers.links.social;
+            // console.log(gmail); // l5objectliteral.html:97 Uncaught ReferenceError: gmail is not defined
+            // console.log(facebook); // l5objectliteral.html:98 Uncaught ReferenceError: facebook is not defined
+            console.log(email); // hr@gmail.com
+            console.log(media); // https://facebook.com/abccompany
+
+            // => Default Values 
+
+            const configs = {
+                width:300,
+                color:"Steelblue"
+            };
+
+            const {width=100,margin="10px",color,height=500} = configs;
+
+            console.log(width); // 300
+            console.log(color); // Steelblue
+            console.log(height); // 500
+            console.log(margin); // 10px
+
+            const {bg:background="white",p:padding="20px",flex} = {bg:"black"};
+            // console.log(bg); // l5objectliteral.html:117 Uncaught ReferenceError: bg is not defined
+            // console.log(p); // l5objectliteral.html:118 Uncaught ReferenceError: p is not defined
+            console.log(background); // black
+            console.log(padding); // 20px
+            console.log(flex); // undefined
+
+            // => Nested Destructring
+
+            const students = {
+                name:"Yadanar",
+                address:{
+                    city:"Bago",
+                    country:"Myanmar"
+                }
+            };
+
+            const {address:{city,country}} = students;
+
+            console.log(city); // Bago
+            console.log(country); // Myanmar
+
+        </script>
+    </body>
+</html>

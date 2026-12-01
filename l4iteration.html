@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Iteration</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // forEach 
+            // map
+            // filter  
+            // find 
+            // reduce 
+            // some 
+            // every 
+
+
+            // for(let x = 0 ; x < array.length ; x ++){
+            //     code to be executed;
+            // }
+
+            // for(let key in obj){
+            //     code to be executed
+            // }
+
+            // for(let value of array){
+            //     code to be executed 
+            // }
+
+            document.write('<h3>For Loop</h3>');
+
+            let mycolors = ["red","green","blue","orange","grey"];
+
+            for(let x = 0; x < mycolors.length; x++){
+                document.write(mycolors[x] + "<br/>");
+            }
+
+            document.write('<h3>For In Loop</h3>');
+
+            let customers = {
+                name:"Aung Aung",
+                city:"Mandalay",
+                parent:"U Ba",
+                phone:"0123456789"
+            };
+
+            console.log(customers);
+            console.log(customers.name);
+            console.log(customers['name']);
+
+            for(let key in customers){
+                console.log(key);
+                // console.log(customers.key); // undefined 
+                // console.log(customers[key]);
+                document.write(key + " = " + customers[key] + "<br/>");
+            }
+
+            const ourteams = ["kyaw kyaw","aung aung","zaw zaw","tar gi"];
+
+            for(let idx in ourteams){
+                // console.log(idx);
+                document.write("for in loop result = " + ourteams[idx] + "<br/>");
+            }
+
+            document.write('<h3>for of  Loop</h3>');
+
+            const members = ["su su","lu lu","nu nu","yu yu"];
+
+            for(let member of members){
+                // console.log(member);
+                document.write("for of loop result = " + member + "<br/>");
+            }
+
+            document.write('<h3>forEach Loop</h3>');
+
+            const students = ["su su","lu lu","nu nu","yu yu","phyu phyu"];
+
+            students.forEach(student=>{
+                // console.log(student); // string
+                document.write("forEach loop result = " + student + "<br/>");
+            });
+
+            const colors = ["red","green","blue","white","black"];
+
+            colors.forEach((color,idx)=>{
+                console.log(`Index number is  = ${idx} Color is = ${color}`);
+                document.write(`Index number is  = ${idx} Color is = ${color} <br/>`);
+            });
+
+            document.write('<h3>map Loop</h3>');
+
+            const employees = ["nan nan","lu lu","nu nu","yu yu","phyu phyu"];
+
+            employees.map(employee=>{
+                // console.log(employee);
+                document.write(`map loop result = ${employee} <br/>`);
+            });
+
+            const ladies = employees.map((employee,idx)=>{
+                // return `Mrs. ${employee}`;
+                return `${++idx} Mrs. ${employee}`;                
+            });
+
+            console.log(ladies); //  ['1 Mrs. nan nan', '2 Mrs. lu lu', '3 Mrs. nu nu', '4 Mrs. yu yu', '5 Mrs. phyu phyu']
+
+            const visitors = ["ko sai","m zaw naw","june","htet aung kyaw","paing sis"];
+
+            const guys = visitors.map((visitor)=>`Mr.${visitor}`);
+
+            console.log(guys); //  ['Mr.ko sai', 'Mr.m zaw naw', 'Mr.june', 'Mr.htet aung kyaw', 'Mr.paing sis']
+
+            visitors.forEach(visitor=>{
+                console.log(`forEach result = Mr.${visitor}`);
+            });
+
+
+            // can't set !! forEach not working 
+            // const peoples = visitors.forEach(visitor=>{
+            //     return `Mr.${visitor}`;
+            // });
+
+            // console.log(peoples); // undefined
+
+            const sport = "bike";
+            const contestants = ["aung aung","kyaw kyaw","maung maung","tun tun","linn linn"];
+
+            const winners = contestants.map((contestant,idx)=>({
+                name:contestant,
+                // game:sport  // game : 'bike'
+                sport,         // sport : 'bike'
+                prize:++idx
+            }));
+
+            console.log(winners);
+
+            document.write('<h3>filter Loop</h3>');
+
+            const employers = ["yu ya","lu lu","nu nu","yu yu","phyu phyu"];
+
+            const arrs1 = employers.map(employer=>{
+                return employer;
+            });
+
+            console.log(arrs1); //  ['yu ya', 'lu lu', 'nu nu', 'yu yu', 'phyu phyu'] 
+
+            const arrs2 = arrs1.filter(owner=>{
+                if(owner === "nu nu"){
+                    return false;
+                }else{
+                    return true; 
+                }
+            });
+
+            console.log(arrs2); // ['yu ya', 'lu lu', 'yu yu', 'phyu phyu']
+            console.log(arrs1); // ['yu ya', 'lu lu', 'nu nu', 'yu yu', 'phyu phyu'] 
+
+            const owners = employers.map(employer=>{
+                return `Ms.${employer}`;
+            }).filter(owner=>{
+
+                // if(owner === "Ms.nu nu"){
+                //     return false;
+                // }else{
+                //     return true;
+                // }
+
+                if(owner === "Ms.nu nu"){
+                    return false;
+                }
+
+                return true;
+
+            });
+
+            console.log(owners); // ['Ms.yu ya', 'Ms.lu lu', 'Ms.yu yu', 'Ms.phyu phyu']
+
+            const ages = [20,25,21,17,35,16,50,17,11,80,10,18,12,15,37];
+
+            const getover18 = ages.filter(age=>{
+                return age > 18;
+            });
+
+            console.log(getover18); // [20, 25, 21, 35, 50, 80, 37]
+
+            const getover20 = ages.filter(age=>age >= 20);
+            console.log(getover20); // [20, 25, 21, 35, 50, 80, 37]
+
+            document.write('<h3>find Loop</h3>');
+
+            const users = [
+                {name:"aung aung",age:20},
+                {name:"kyaw kyaw",age:21},
+                {name:"tun tun",age:22},
+                {name:"zaw zaw",age:23},
+                {name:"linn linn",age:24}
+            ];
+
+            // console.log(users);
+
+            const filterresult = users.filter((user)=>{
+                return user.name = "zaw zaw";
+            });
+
+            console.log(filterresult);
+
+            const findresult = users.find((user)=>{
+                return user.name = "zaw zaw";
+            });
+
+            console.log(findresult); // {name: 'zaw zaw', age: 20}
+
+            const filterbyage = users.filter((user)=>{
+                return user.age > 22;
+            });
+
+            console.log(filterbyage); // [{…}, {…}]
+
+            const findbyage = users.find((user)=>{
+                return user.age > 22;
+            });
+
+            console.log(findbyage); // {name: 'zaw zaw', age: 23}
+
+            const posts = [
+                {id:1,title:"New Post One"},
+                {id:2,title:"New Post Two"},
+                {id:3,title:"New Post Three"}
+            ];
+
+            const comment = {post_id:1,message:"nice post one",user_id:10};
+
+            function postcomment(posts,comment){
+                return posts.find((post)=>{
+                    return post.id === comment.post_id;
+                })
+            }
+
+            console.log(postcomment(posts,comment)); // {id: 1, title: 'New Post One'}
+
+            document.write('<h3>Reduce Loop</h3>');
+
+            // mainarrays.reduce(function(pre vale,curr value,curr index,array),initial value or additional value) 
+
+            const amounts = [10,20,30];
+
+            const result = amounts.reduce((total,curr)=>{
+                total += curr;
+                return total;
+            },10);
+
+            console.log(result); // 70 
+                                                                            // number    string
+            const sumresult = amounts.reduce((total,curr)=>(total += curr),0).toFixed(2);
+            console.log(sumresult); // 60.00
+            console.log(typeof sumresult); // string
+
+            const numbers = [10,200,30,40,50,60,70,80,90,100,500,0];
+
+            const getmax = numbers.reduce((prev,curr)=>{
+
+                if(curr > prev){
+                    return curr;
+                }
+
+                return prev;
+
+            },0);
+
+            console.log(getmax); // 500
+
+            const getmin = numbers.reduce((prev,curr)=>{
+
+                if(curr < prev){
+                    return curr;
+                }
+
+                return prev;
+
+            },0);
+
+            console.log(getmin); // 0 
+
+            //some()  vs every() return boolean
+
+            const boys = ['aung aung','kyaw kyaw','zin aung','soe aung','moe aung'];
+
+            const checklength = boys.every(boy=>{
+                return boy.length === 9;
+            });
+
+            console.log(checklength); // false
+
+            let firstletterwitha = boys.every(boy=>boy[0] === 'a');
+            console.log(firstletterwitha); // false
+
+            let lastletterwithg = boys.every(boy=>boy[boy.length-1] === 'a');
+            console.log(lastletterwithg); // false
+
+            let fstletterwitha = boys.some(boy=>boy[0] === 'a');
+            console.log(fstletterwitha); // true
+
+        </script>
+    </body>
+</html>

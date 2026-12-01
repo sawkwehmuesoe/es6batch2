@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rest Parem & Destructuring</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Rest Parem & Destructuring 
+
+            const carobj = {
+                brand:"Toyota",
+                model:"Crown",
+                engine:"Petrol",
+                gearbox:"auto"
+            }
+
+            function taxi1({brand="BMW",model="X9",engine="EV",gearbox="automatic",price="$100,000"}){
+                console.log(brand,model,engine,gearbox,price);
+            }
+
+            taxi1(carobj);
+
+
+            const cararrs = ["Honda","Hondafit","Hybrid","Auto"];
+
+            function taxi2([brand="BMW",model="x9",engine="EV",gearbox="automatic",price="$200,000"]){
+                console.log(brand,model,engine,gearbox,price)
+            }
+
+            // taxi2(); // error 
+            taxi2(cararrs); // 
+
+        </script>
+    </body>
+</html>

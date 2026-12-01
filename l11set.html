@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Set Object</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Set Object 
+
+            const colors = ["red","green","blue","red","blue"];
+            console.log(colors);
+            console.log(colors.length);
+
+            // Removing Duplicates From an Array 
+            const colorsset = new Set(colors);
+            console.log(colorsset);
+            console.log(colorsset.size);
+
+            console.log(typeof colors,typeof colorsset);
+
+            // => Set() to Array, Converting Set to Array 
+
+            const colorarrs = Array.from(colorsset);
+            console.log(colorarrs);
+
+            const colourarrs = [...colorsset];
+            console.log(colourarrs);
+
+        </script>
+    </body>
+</html>

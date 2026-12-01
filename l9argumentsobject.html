@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Arguments Object</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Arguments Object 
+
+            // Note :: argument object can't set in arrow function 
+
+            function getname(first,last){
+                console.log(first,last);
+            }
+
+            getname("Hsu","Myat"); // Hsu Myat
+
+            function getfullname(first,middle,last){
+                console.log(first,middle,last);
+
+                console.log(arguments);
+                console.log(typeof arguments);
+                console.log(arguments[0]);
+                console.log(arguments[1]);
+                console.log(arguments[2]);
+
+            }
+
+            getfullname("Hsu","Myat","Noe");
+
+            function getcountry(){
+                console.log(arguments);
+                console.log(arguments[0]);
+                console.log(arguments[1]);
+            }
+            
+            getcountry();
+            getcountry("Thailand","Srilanka");
+
+            // => Error , argument object can't set in arrow function 
+            // const getcity = ()=>{
+            //     console.log(arguments);
+            // }
+
+            // getcity(); 
+
+            function getnumber(){
+                // console.log(arguments);
+
+                let result = 0;
+
+                for(const val of arguments){
+                    // console.log(val); 
+
+                    result += val;
+                }
+
+                return result;
+            }
+
+            console.log(getnumber(10,20,30,40,50)); // 150
+
+            function totalresult(){
+                // console.log(arguments);
+
+                let result = 0;
+
+                for(let x=0; x < arguments.length;x++){
+                    result += arguments[x];
+                }
+
+                // for(const val of arguments){
+                //     // console.log(val); 
+
+                //     result += val;
+                // }
+
+                return result;
+            }
+
+            // console.log(totalresult(10,20,30,40,50)); // 150
+            console.log(totalresult(...[10,20,30,40,50]));
+
+            const amounts = [10,20,30,40,50];
+            console.log(totalresult(...amounts));
+
+            const arrs = [10,20,30,40,50];
+
+            const totalvalue = arrs.reduce((total,curr)=>(total += curr),0);
+            console.log(totalvalue); 
+
+            // Error 
+
+            // function sumresult(){
+            //     return arguments;
+            //     const sumvalue = arguments.reduce((total,curr)=>(total += curr),0);
+            //     console.log(sumvalue);
+            // }
+
+            // console.log(sumresult(10,20,30,40,50));
+
+            function sumresult(){
+                // return Array.from(arguments);
+
+                const myarrs = Array.from(arguments);
+
+                const sumvalue = myarrs.reduce((total,curr)=>(total += curr),0);
+                return sumvalue;
+            }
+
+            console.log(sumresult(10,20,30,40,50)); // 150
+
+
+             function calculate(){
+                
+                myarrs = [...arguments];
+                // return myarrs;
+
+                const sumvalue = myarrs.reduce((total,curr)=>(total += curr),0);
+                return sumvalue;
+            }
+
+            // console.log(calculate(10,20,30,40,50)); // 150
+            console.log(calculate(...[10,20,30,40,50])); // 150
+
+            function colorlists(){
+
+                const colors = Array.from(arguments);
+
+                return colors.map((color,index)=>{
+                    return `${++index} is ${color} color.`;
+                });
+
+            }
+
+            console.log(colorlists("red","green","blue"));
+
+        </script>
+    </body>
+</html>

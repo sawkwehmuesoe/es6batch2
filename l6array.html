@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Array</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // => Array 
+
+            // Swapping Variable 
+            let male = "Aung Aung";
+            let female = "Su Su";
+            console.log(male,female); // Aung Aung Su Su
+
+            [male,female] = [female,male];
+            console.log(male,female); // Su Su Aung Aung
+
+            // => Array Destructuring 
+
+            const [person1,person2] = ["Nu Nu","Yu Yu"];
+            console.log(person1);
+            console.log(person2);
+
+            const mynumbers = [100,200,300];
+            console.log(mynumbers[0]); // 100
+            console.log(mynumbers[1]); // 200
+            console.log(mynumbers[2]); // 300
+            console.log(mynumbers[3]); // undefined
+
+            const [val1,val2,val3,val4] = mynumbers;
+            console.log(val1); // 100
+            console.log(val2); // 200
+            console.log(val3); // 300
+            console.log(val4); // undefined
+
+            // => Skipping Elements 
+
+            const numbers = [10,20,30,40,50];
+            const [num1,,,,num5] = numbers;
+
+            console.log(num1); // 10
+            console.log(num5); // 50
+
+
+            // => Default Value 
+
+            const arrnumbers = [100];
+
+            let [a,b=200,c=300] = arrnumbers;
+            console.log(a); // 100
+            console.log(b); // 200
+            console.log(c); // 300
+
+            // => Nested Destructuring 
+
+            const yournums = [10,[20,30,40],50];
+
+            const [first,[second,third,fourth],fifth] = yournums;
+
+            console.log(first); // 10 
+            console.log(second); // 20
+            console.log(third); // 30
+            console.log(fourth); // 40
+            console.log(fifth); // 50 
+
+            const colors = ["red","green","blue","white","black"];
+
+            const arrs = colors.entries(); 
+            console.log(arrs); 
+
+            // console.log(arrs.next()); // {value: Array(2), done: false}
+            // console.log(arrs.next()); // {value: Array(2), done: false}
+            // console.log(arrs.next()); // {value: Array(2), done: false}
+            // console.log(arrs.next()); // {value: Array(2), done: false}
+            // console.log(arrs.next()); // {value: Array(2), done: false}
+            // console.log(arrs.next()); // {value: Array(2), done: true}
+
+            // console.log(arrs.next().value[1]);
+            // console.log(arrs.next().value[1]);
+            // console.log(arrs.next().value[1]);
+            // console.log(arrs.next().value[1]);
+            // console.log(arrs.next().value[1]); 
+
+            // for(const color of arrs){
+            //     // console.log(color);
+            //     console.log(`Index is ${color[0]} and value is ${color[1]}`);
+            // }
+
+            for(const [idx,color] of arrs){                
+                console.log(`Index is ${idx} and value is ${color}`);
+            }
+            
+
+
+        </script>
+    </body>
+</html>

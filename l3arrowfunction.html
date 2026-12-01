@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Arrow Function</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // => Template Literals 
+
+            let num1 = 100;
+            let num2 = 200;
+            console.log(`${num1+num2}`); // 300
+            console.log(`${num1 > num2 ? "Yes" : "No"}`); // No
+
+            // => Function 
+            let getfullname = function(){
+                let firstname = "Aung";
+                let lastname = "Tun Tun";
+
+                return `${firstname} ${lastname}`;
+            };
+
+            console.log(getfullname());
+
+            let firstname = "Ma Ma";
+            let lastname = "Mya";
+
+            let getnickname = (fstname,lstname)=>fstname+" "+lastname;
+                getnickname = (fstname,lstname)=>(`${fstname} ${lstname}`);
+                getnickname = (fstname,lstname)=>`${fstname} ${lstname}`;
+
+            console.log(getnickname(firstname,lastname));
+
+            // const sayname = (name)=>{
+            //     alert(`${name}`)
+            // }
+
+            // sayname("Aung Aung");
+
+            // const saycity = (city)=>alert(`Hello ${city}`);
+            // saycity('Mandalay');
+
+            // const sayphonenumber = phone=>alert(`My Phone Number is ${phone}`);
+            // sayphonenumber('09123456789');
+
+            const callname = name=>{console.log(`Hello ${name}`)};
+            callname('Su Su'); 
+
+
+            let getnum = ()=>{
+                let num1 =200;
+                return num1;
+            }
+
+            console.log(getnum());
+
+            let getnumber = (num1=100,num2=200)=>{
+                const result =num1+num2;
+                return result;
+            };
+
+            console.log(getnumber(10,50));
+            console.log(getnumber(10));
+            console.log(getnumber());
+
+        </script>
+    </body>
+</html>
