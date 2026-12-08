@@ -100,6 +100,102 @@
             console.log(vehicle) // {brand: 'Toyota', madeby: 'Japan', model: 'Toyota Crown 2018', state: Symbol(on), speed: 110, …}
             console.log(vehicle.speed); // 110
 
+            
+            for(const key in vehicle){
+                console.log(key);   // Note  :: ( Symbol keys are ignored )
+            }
+
+            console.log(vehicle.brand) // Toyota
+            // console.log(vehicle[madeby]) // error Uncaught ReferenceError: made is not defined
+            console.log(vehicle.action1) // undefined
+            console.log(vehicle[action1]) // crusie control 
+
+
+            // =>Object functions  
+            console.log(Object.keys(vehicle)); // ['brand', 'madeby', 'model', 'state', 'speed', 'turnon', 'turnoff', 'accelerate']
+                                                // Note  :: ( Symbol keys are ignored ) 
+            
+            console.log(Object.getOwnPropertyNames(vehicle));  // ['brand', 'madeby', 'model', 'state', 'speed', 'turnon', 'turnoff', 'accelerate']
+                                                                // Note  :: ( Symbol keys are ignored ) 
+
+            console.log(Object.getOwnPropertySymbols(vehicle)); //  [Symbol(feature), Symbol(feature)]
+
+            // => Symbol.ierator 
+
+            console.log(Symbol.iterator);   // Symbol (Symbol.iterator)
+            console.log(typeof Symbol.iterator); // symbol 
+
+
+            const colors = ["red","green","blue"];
+
+            for(const value of colors){
+                console.log(value);
+            }
+
+            console.log(colors.entries()); // Array Iterator {}
+            console.log(colors[Symbol.iterator]()); // Array Iterator {}
+
+
+            const colorentries = colors.entries();
+
+            // console.log(colorentries.next()); // {value: Array(2), done: false}
+
+            console.log(colorentries.next().value[1]) // red
+            console.log(colorentries.next().value[1]) // green
+            console.log(colorentries.next().value[1]) // blue
+
+            const coloriterators = colors[Symbol.iterator]();
+
+            // console.log(coloriterators.next());  // {value:'red',done:false}
+            // console.log(coloriterators.next());  // {value:'green',done:false}
+            // console.log(coloriterators.next());  // {value:'blue',done:false}
+            // console.log(coloriterators.next());  // {value:'undefined',done:true}
+
+            // console.log(coloriterators.next().value)  // red
+            // console.log(coloriterators.next().value)  // green 
+            // console.log(coloriterators.next().value)  // blue
+
+
+            let colorresults = coloriterators.next();
+            console.log(colorresults); // {value: 'red', done: false}
+
+
+            while(!colorresults.done){
+                console.log(colorresults.value);
+                colorresults = coloriterators.next(); // don't forget to stop
+            }
+
+            const names = new Set();
+            names.add("aung aung");
+            names.add("kyaw kyaw");
+            names.add("yu yu").add("nu nu").add("hla hla");
+            console.log(names); // Set(5) {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hla hla'}
+            console.log(names.size); // 5 
+            console.log(names[0]); // undefined
+
+            names.forEach(name=>{
+                console.log(name);
+            });
+
+
+            // console.log(names[Symbol.iterator]()); // SetIterator {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hla hla'}
+            // console.log(names[Symbol.iterator]().next()); // {value:'aung aung',done:false}
+            // console.log(names[Symbol.iterator]().next()); // {value:'aung aung',done:false}
+            // console.log(names[Symbol.iterator]().next().value); // aung aung 
+            // console.log(names[Symbol.iterator]().next().value); // aung aung
+
+            const getnames = names[Symbol.iterator]();
+            // console.log(getnames); // SetIterator {'aung aung', 'kyaw kyaw', 'yu yu', 'nu nu', 'hla hla'}
+            console.log(getnames.next().value); // aung aung
+            console.log(getnames.next().value); // kyaw kyaw
+            console.log(getnames.next().value); // yu yu
+            console.log(getnames.next().value); // nu nu
+            console.log(getnames.next().value); // hla hla
+            console.log(getnames.next().value); // undefined
+
+
+
+
         </script>
     </body>
 </html>

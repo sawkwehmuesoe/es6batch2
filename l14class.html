@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Class</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Primitive & Reference Type 
+
+            // Primitive Type 
+                // 1. string 
+                // 2. numbers 
+                // 3. boolean 
+                // 4. null 
+                // 5. undefined 
+                // 6. symbol 
+
+            // Reference Type 
+                // 1. all types of objects 
+                    // 1. object literals 
+                    // 2. arrays 
+                    // 3. functions 
+                    // 4. date 
+                    // 5. all other objects 
+
+            let val1 = 100;
+            let val2 = val1;
+
+            console.log(`val1 value = ${val1} , val2 value = ${val2}`); // 100  100
+
+            val2 = 300;
+            console.log(`val1 value = ${val1} , val2 value = ${val2}`); // 100  300
+
+            
+            let obj1 = {name:"su su"};
+            let obj2 = obj1;  // obje2 points to obj1 (same memory reference)
+
+            // obj1.name = "Yamon";       // Yamon Yamon
+            obj2.name = "Woutmhone";   // Yamon Yamon 
+
+            console.log(obj1.name);
+            console.log(obj2.name);
+
+
+            // => Object Literals 
+
+            const clientOne = {
+                username :"aung aung",
+                email :"aungaung@gmail.com",
+
+                // methods / member methods 
+                login(){
+                    console.log("Yor are logged in");
+                },
+
+                logout(){
+                    console.log("You are logged out");
+
+                }
+            };
+
+
+            console.log(clientOne);
+            console.log(clientOne.username,clientOne.email);
+            clientOne.login();
+            clientOne.logout();
+            
+            const clientTwo = {
+                username :"su su",
+                email :"susu@gmail.com",
+
+                // methods / member methods 
+                login:function(){
+                    console.log("Yor are logged in");
+                },
+
+                logout:()=>{
+                    console.log("You are logged out");
+
+                }
+            };
+
+
+            console.log(clientTwo);
+            console.log(clientTwo.username,clientTwo.email);
+            clientTwo.login();
+            clientTwo.logout();
+
+
+
+        </script>
+    </body>
+</html>
