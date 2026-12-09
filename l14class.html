@@ -48,6 +48,8 @@
             // => Object Literals 
 
             const clientOne = {
+
+                // properties 
                 username :"aung aung",
                 email :"aungaung@gmail.com",
 
@@ -89,6 +91,122 @@
             clientTwo.login();
             clientTwo.logout();
 
+
+            // => class 
+
+            // PascalCase 
+            // camelCase 
+            // snake_case 
+
+            // "new" keyword 
+            // (i) create a new empty object {}
+            // (ii) binds the value of "this" to the new empty object 
+            // (iii) call the constructor function to "build" the object 
+
+            class User{
+
+                // Constructor Function 
+
+                constructor(username,email){
+                    // properties 
+                    this.username = username;
+                    this.email = email;
+                }
+
+                // instance method 
+                login = ()=>{
+                    console.log("You are logged in");
+                }
+
+                logout(){
+                    console.log("You are logged out");
+                }
+
+            } 
+
+            const userOne = new User("hnin hnin","hninhnin@gmail.com");
+            const userTwo = new User("min min","minmin@gmail.com");
+            const userThree = new User("soe soe","soesoe@gmail.com");
+
+            console.log(userOne); //{username: 'hnin hnin', email: 'hninhnin@gmail.com', login: ƒ}
+            console.log(userOne.username);
+            console.log(userOne.email);
+
+            console.log(userTwo);
+
+            console.log(userTwo.username); // min min
+            console.log(userTwo.email); // minmin@gmail.com
+
+            console.log(userThree.username); // soe soe
+            console.log(userThree.email); // soesoe@gmail.com
+
+            userOne.login(); // You are logged in
+            userTwo.logout(); // You are logged out
+            userThree.logout(); // You are logged out
+
+
+            class Employee{
+
+                constructor(name){
+                    this.name = name;
+                    this.codes = function(){
+                        return "PHP,Laravel,React"
+                    }
+                }
+
+                salary = (amount,currency)=>{
+                    return `${amount} ${currency} per month`;
+                }
+
+                contact(){
+                    return "No.10 . shwebo St, Mandalay"
+                }
+
+            }
+
+            const employeeObj = new Employee("Hsu Hsu");
+
+            console.log(employeeObj); // Employee {name: 'Hsu Hsu', salary: ƒ, codes: ƒ}
+            console.log(employeeObj.name); // Hsu Hsu   
+            console.log(employeeObj.codes()); // PHP,Laravel,React
+            console.log(employeeObj.salary(500,"usd")); // 500 usd per month
+            console.log(employeeObj.contact()); // No.10 . shwebo St, Mandalay
+
+
+            class Person{
+
+                constructor(firstname,lastname,city){
+                    this.firstname = firstname;
+                    this.lastname = lastname;
+                    this.hometown = city;
+                }
+
+                getfullname = (title)=>{
+                    return `${title}.${this.firstname} ${this.lastname}`;
+                }
+
+            }
+
+            const personObj = new Person("Aung","Kyaw Kyaw","Yangon");
+
+            console.log(personObj); // Person {firstname: 'Aung', lastname: 'Kyaw Kyaw', hometown: 'Yangon', getfullname: ƒ}
+
+            console.log(personObj.firstname,personObj.lastname); // Aung Kyaw Kyaw
+            console.log(personObj.hometown); // Yangon
+            console.log(personObj.getfullname("Mr")); // Mr.Aung Kyaw Kyaw
+
+
+
+            const personObj2 = new Person("Nu Nu","Aye",["Bago","Mandalay"]);
+
+            console.log(personObj2); // Person {firstname: 'Nu Nu', lastname: 'Aye', hometown: Array(2), getfullname: ƒ}
+            console.log(personObj2.firstname,personObj2.lastname); // Nu Nu Aye
+            console.log(personObj2.hometown); //  ['Bago', 'Mandalay']
+            console.log(personObj2.hometown[0]); // Bago
+            console.log(personObj2.hometown[1]); // Mandalay
+            console.log(personObj2["hometown"][0]); // Bago
+            console.log(personObj2["hometown"][1]); // Mandalay
+            console.log(personObj2.getfullname("Ms")); // Ms.Nu Nu Aye
 
 
         </script>
