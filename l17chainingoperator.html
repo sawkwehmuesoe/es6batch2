@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Optional Chaining Operator</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Optional Chaining Operator ( ?. )  // Avoiding runtime errors
+
+            // syntax 
+            // object?.property
+            // object?.[expression]
+            // object?.method()
+
+            // => Accessing Object Properties 
+
+            let students = {
+                name:"Aye Aye",
+                address:{
+                    city:"Yangon",
+                    country:"Myanmar"
+                }
+            };
+
+
+            console.log(students.name ? students.name : "no data"); // Aye Aye 
+            console.log(students?.name); // Aye Aye
+
+            // console.log(students.contact.phone ? students.contact.phone : "no data"); // l17chainingoperator.html:34 Uncaught TypeError: Cannot read properties of undefined (reading 'phone')
+            console.log(students?.contact?.phone) // undefined
+
+            console.log(students?.address?.city) // Yangon
+
+
+            // =>Accessing Array Elements 
+
+            let staffs = [
+                {name:"Bo Bo"},
+                null,
+                {name:"Mi Ni"},
+                undefined
+            ];
+
+            console.log(staffs[0]?.name); // Bo Bo
+            console.log(staffs[1]?.name); // undefined
+            console.log(staffs[2]?.name); // Mi Ni
+            console.log(staffs[3]?.name); // undefined
+            console.log(staffs[10]?.name); // undefined
+
+
+
+            // => calling Method 
+
+            let employees = {
+                sayhi(){
+                    return "Hello Boss!";
+                }
+            }
+
+            // console.log(employees?.sayhi()); // Hello Boss!
+
+            console.log(employees?.saygoodbye?.()); // undefined
+
+
+
+            // => Accessing Dynamic Properties 
+
+            let users = {
+                setting:{
+                    theme:"dark mode"
+                }
+            };
+
+            let key = "theme";
+
+            console.log(users?.setting?.theme); // dark mode
+            console.log(users?.setting?.[key]); // dark mode
+            console.log(users?.config?.[key]); // undefined
+
+
+            // => OCO with Coalescing Operator (??)
+
+            let worker = {
+                nrc : "10/MaLaMa(N)12345",
+                passport:null
+            }
+
+
+            let getnrc = worker?.nrc ?? "No NRC";
+            console.log(getnrc); 
+
+            let getpassport = worker?.passport ?? "No Passport";
+            console.log(getpassport); // No Passport 
+
+            // let getpassporttype = worker.passport.type ?? "PV";
+            let getpassporttype = worker?.passport?.type ?? "PV";
+            console.log(getpassporttype); // PV
+
+        </script>
+    </body>
+</html>

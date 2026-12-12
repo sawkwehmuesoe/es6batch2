@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Class Inheritance</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Class Inheritance 
+
+            class Person{
+                constructor(firstname,lastname,city){
+                    this.firstname = firstname;
+                    this.lastname = lastname;
+                    this.location = city;
+                }
+
+                getfullname = title=>{
+                    return `${title}.${this.firstname} ${this.lastname}`;
+                }
+            }
+
+
+            class JobTitle extends Person{
+                getjob = title=>{
+                    return `${title}`;
+                }
+            }
+
+
+            const personObj = new Person("Aung","Tun Tun","Yangon");
+            console.log(personObj);
+            console.log(personObj.firstname,personObj.lastname);
+            console.log(personObj.location); // Yangon
+            console.log(personObj.getfullname("Mr")); // Mr.Aung Tun Tun
+
+
+            const jobtitleObj = new JobTitle("Hsu","Myat Chal","Mawlamyine"); // Hsu  Myat Chal
+            console.log(jobtitleObj);
+            console.log(jobtitleObj.getjob("Manager")); // Manager 
+
+            console.log(jobtitleObj.firstname,jobtitleObj.lastname); // Hsu Myat Chal
+            console.log(jobtitleObj.location); // Mawlamyine
+            console.log(jobtitleObj.getfullname("Ms")); // Ms.Hsu Myat Chal
+
+
+            // console.log(personObj.getjob("Hr")); // personObj.getjob is not a function 
+
+
+            class User{
+
+                constructor(username,email){
+                    this.username = username;
+                    this.email = email;
+                }
+
+
+                login=()=>{
+                    console.log("Your are logged in");
+                }
+
+                logout(){
+                    console.log("You are logged out");
+                }
+
+            }
+
+            class AdminUser extends User{
+
+                deleteuser(userobj){
+                    // console.log("Account Deleted");
+
+                    userarrs = userarrs.filter(userarr=>userarr.username !== userobj.username);
+                }
+
+            }
+
+
+            const useroneObj = new User("hninhnin","hninhnin@gmail.com");
+            const usertwoObj = new User("min min","minmin@gmail.com");
+            const userthreeObj = new User("susu","susu@gmail.com");
+
+
+            const adminuserObj = new AdminUser("kyaw kyaw","kyawkyaw@gmail.com");
+
+            console.log(adminuserObj);
+
+            let userarrs = [useroneObj,usertwoObj,userthreeObj,adminuserObj] ;
+            console.log(userarrs);
+
+
+            adminuserObj.deleteuser(usertwoObj);
+            console.log(userarrs);
+
+        </script>
+    </body>
+</html>
