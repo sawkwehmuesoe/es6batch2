@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Super Keyword</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // Super Keywords
+
+            class Person{
+                constructor(name,age){
+                    this.name = name;
+                    this.age = age;
+                }
+
+                greet(){
+                    console.log(`Hello, my name is ${this.name} and I am ${this.age} years old.`);
+                }
+            }
+
+            class Student extends Person{
+
+                constructor(name,age,city){
+                    super(name,age) // when parent constructor and child constructor are the same
+
+                    this.name = name;
+                    this.age = age;
+                    this.city = city;
+                }
+
+                study(){
+                    console.log(`My name is ${this.name} and I am ${this.age} years old. My hometown is ${this.city}`);
+                }
+
+                // method override
+                greet(){
+                    super.greet(); // Calls
+                    console.log("Hello sir! How are you?");
+                }
+
+            }
+
+            const personObj = new Person("Su Su",20)
+            console.log(personObj);
+            console.log(personObj.name);
+            console.log(personObj.age);
+            personObj.greet();
+
+            const studentObj = new Student("Kyaw Kyaw",18,"Yangon");
+            console.log(studentObj);
+            console.log(studentObj.name); // Kyaw Kyaw
+            console.log(studentObj.age); // 18 
+            console.log(studentObj.city); // Yangon 
+            studentObj.study();
+            studentObj.greet();
+
+        </script>
+    </body>
+</html>

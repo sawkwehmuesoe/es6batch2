@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>use strict</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // use strict
+
+            // => Prevent using Uncleared variables 
+
+            // x = 10;
+            // console.log(x); // 10
+
+            // "use strict";
+            // y = 10;
+            // console.log(y); //y is not defined  
+
+
+            // function greet(){
+            //     console.log(this);
+            // }
+
+            // greet(); //Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+
+            // => Prevent this from referring to Global Object 
+
+            // "use strict"
+
+            // function sayhi(){
+            //     console.log(this);
+            // }
+
+            // sayhi(); //  undeinfed  
+
+
+
+            // => Prevent 
+
+            // const student = {
+            //     name : "Su Su",
+            //     name : "Aung Aung"
+            // };
+
+            // console.log(student.name); // Aung Aung
+
+            // "use strict"
+
+            // const staffs = {
+            //     name : "Su Su",
+            //     name : "Aung Aung"
+            // };
+
+            // console.log(staffs); // 
+            // console.log(staffs.name); //
+            
+            
+            // class Mobile {
+            //     brand=()=>{
+            //         console.log(this);
+            //     }
+            // }
+
+
+            
+            // mobileObj = new Mobile(); 
+
+            // // Method Call 
+            // mobileObj.brand(); // Mobile {brand: ƒ}
+
+
+            // // Function Call 
+
+            // const getmobilebrand = mobileObj.brand;
+            // getmobilebrand(); // Mobile {brand: ƒ}
+
+            
+
+            // "use strict"
+
+            // class Phone {
+            //     brand=()=>{
+            //         console.log(this);
+            //     }
+            // }
+
+            // const phoneObj = new Phone(); 
+
+            // Method Call 
+            // phoneObj.brand(); // Phone {brand: ƒ}
+
+
+            // // Function call 
+            // const getphonebrand = phoneObj.brand;
+            // getphonebrand(); // Phone {brand: ƒ}
+
+
+
+
+           
+
+        </script>
+    </body>
+</html>

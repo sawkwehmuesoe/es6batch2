@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Constructor function</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+  
+            // => constructor function 
+
+            // => i Factory Function 
+
+            function info(val){
+                return{
+                    // properties 
+                    name:val,
+
+                    // methods 
+                    job:function(){
+                        console.log(`${val} is Frontend Web Designer`);
+                    }
+                }
+            }
+
+            const getinfo = info("Aung Aung")
+            console.log(getinfo); 
+            console.log(getinfo.name);  // Aung Aung
+            getinfo.job(); // Aung Aung is Frontend Web Designer
+
+            // => (i) Constructor Function
+
+            function Phone(brand){
+
+                this.brand = brand;
+                this.like = function(){
+                    console.log(`I love ${brand}`);
+                }
+
+                console.log(this);
+
+            }
+
+            const phoneObj = new Phone("iPhone");
+
+            console.log(phoneObj); // Phone {brand: 'iPhone', like: ƒ}
+            console.log(phoneObj.brand); // iPhone
+            console.log(phoneObj.like()); // I love iPhone
+           
+
+        </script>
+    </body>
+</html>

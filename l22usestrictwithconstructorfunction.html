@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>use strict with Constructor function</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // use strict with Constructor function
+
+
+            function Car(){
+                this.brand = function(){
+                    console.log(this);
+                }
+            }
+
+            const carObj = new Car(); 
+
+            // Method Call 
+            carObj.brand();
+
+            // Function call 
+            const getcarbrand = carObj.brand;
+            getcarbrand();
+
+
+            "use strict"
+
+            const Vehicle = function(){
+                this.brand = function(){
+                    console.log(this);
+                }
+            }
+
+            const vehicleObj = new Vehicle();
+            
+
+            // Method call 
+            vehicleObj.brand(); // Vehicle
+
+            const getvehiclebrand = vehicleObj.brand;
+            getvehiclebrand(); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
+
+
+            
+           
+
+        </script>
+    </body>
+</html>
