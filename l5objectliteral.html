@@ -32,6 +32,11 @@
             console.log(person2); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
             console.log(person1); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
 
+
+            console.log(Object.keys(person1)); // ['name', 'age', 'gender', 'city', 'hobby']
+            console.log(Object.values(person1)); //  ['Aung Aung', 30, 'male', 'Yangon', 'sport']
+
+
             let person3 = Object.freeze(person1); // writeable = disable , unutible
             console.log(person3); // {name: 'Aung Aung', age: 30, gender: 'male', city: 'Yangon', hobby: 'sport'}
 

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Object.assign()</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // => Object.assign()
+
+
+            // syntax 
+            // Object.assign(target,source)
+
+            // => Copying properties from another object 
+
+            const target = {a:"Red"}
+            const source = {b:"Green",c:"Blue"};
+
+            Object.assign(target,source);
+
+            console.log(target); // {a: 'Red', b: 'Green', c: 'Blue'}
+
+            // => Copying properties from another object 
+
+            const main = {a:10}
+            const source1 = {b:20};
+            const source2 = {c:30,d:40}  
+
+            Object.assign(main,source1,source2);
+
+            console.log(main); // {a: 10, b: 20, c: 30, d: 40}
+
+            // => Overwrite properties 
+
+            const maintarget = {a:100,b:200}
+            const mainsource = {b:55,c:300}
+
+
+            Object.assign(maintarget,mainsource);
+
+            console.log(maintarget);
+
+            // => Cloning an object (shallow copy)
+
+            const original = {x:"Red",y:"Green"};
+            const copy = Object.assign({},original);
+
+            console.log(copy); // {x:'Red',y:'Green'}
+            console.log(original === original); // true
+            console.log(copy ===  original); // true
+
+
+            // => Merge Objects 
+
+            const obj1 = {a:"Red",b:"Green"};
+            const obj2 = {b:"Blue",c:"White"};
+            const obj3 = {d:"Black"};
+
+            const mergeobj = Object.assign({},obj1,obj2,obj3);
+
+            console.log(mergeobj); // {a: 'Red', b: 'Blue', c: 'White', d: 'Black'}
+
+
+           // => Nested Objects (shallow copy)
+
+            const obj4 = {a:1,b:{x:10}};
+            const obj5 = Object.assign({},obj4);       
+            
+            obj5.b.x = 50;
+
+            console.log(obj4.b.x); // 50
+            console.log(obj5.b.x); // 50
+
+            // => structuredClone() Deep Copy 
+
+            const obj6 = {a:1,b:{y:10}};
+            const obj7 = structuredClone(obj6);
+
+            obj6.b.y = 100;
+            obj7.b.y = 50;
+
+            console.log(obj6.b.y); // 100
+            console.log(obj7.b.y); // 50
+
+            // => Copying Method 
+
+            const obj8 = {
+                name:"Yu Yu",
+                greet(){
+                    console.log(`Hello , my name is ${this.name}`);
+                }
+            };
+
+            const obj9 = {};
+
+            Object.assign(obj9,obj8);
+
+            console.log(obj9); // {name: 'Yu Yu', greet: ƒ}
+            obj9.greet(); // Hello , my name is Yu Yu
+
+
+            const frontend = {
+                design:function(){
+                    console.log("Frontedn Web Developer");
+                }
+            };
+
+            const backend = {
+                unit:function(){
+                    console.log("Backend Web Developer");
+                }
+            };
+
+            const database = {
+                store:function(){
+                    console.log("Database Developer");
+                }
+            };
+
+            const server = {
+                cloud:function(){
+                    console.log("Cloud Computer System");
+                }
+            };
+
+            const obj10 = Object.assign({},frontend,backend,database,server);
+
+            console.log(obj10); // {design: ƒ, unit: ƒ, store: ƒ, cloud: ƒ}
+
+
+        </script>
+    </body>
+</html>
+
+ 
+<!-- 13WS  -->
+

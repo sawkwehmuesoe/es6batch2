@@ -30,7 +30,9 @@
             console.log(getinfo.name);  // Aung Aung
             getinfo.job(); // Aung Aung is Frontend Web Designer
 
-            // => (i) Constructor Function
+            // => (ii) Constructor Function
+
+            // Method 1 
 
             function Phone(brand){
 
@@ -48,6 +50,71 @@
             console.log(phoneObj); // Phone {brand: 'iPhone', like: ƒ}
             console.log(phoneObj.brand); // iPhone
             console.log(phoneObj.like()); // I love iPhone
+
+
+            const getobjkeys = Object.keys(phoneObj);
+            console.log(getobjkeys); // ['brand', 'like']
+
+            const getobjvalues = Object.values(phoneObj);
+            console.log(getobjvalues); // ['iPhone', ƒ]
+
+
+            // Adding Properties 
+
+            phoneObj.madeby = "China"; 
+            phoneObj["osversion"] = "IOS 18";
+            phoneObj.price = {pro:1000,promax:1500};
+
+            phoneObj.colors = function(){
+                console.log("All colors are same price");
+            };
+
+            console.log(phoneObj); // Phone {brand: 'iPhone', madeby: 'China', osversion: 'IOS 18', price: {…}, like: ƒ, …}
+
+            // Delete Properties , Methods
+
+            delete phoneObj.madeby;
+            delete phoneObj.colors;
+            console.log(phoneObj); // Phone {brand: 'iPhone', osversion: 'IOS 18', price: {…}, like: ƒ}
+
+
+            // Method 2 
+
+            const Computer = new Function('brand',`
+                this.brand = brand;
+                this.like = function(){
+                console.log("I love computer")}
+            `);
+
+            const computerObj = new Computer("Dell");
+
+            console.log(computerObj);// {brand: 'Dell', like: ƒ}
+            console.log(computerObj.brand); // Dell
+            computerObj.like(); //I love computer
+
+            console.log(Phone.name); // Phone 
+            console.log(Computer.name); // anonymous 
+            
+            console.log(Phone.length); // 1 (it's mean 1 parameter)
+            console.log(Computer.length) // 1
+
+            for(key in computerObj){
+                // console.log(key); //  brand like 
+
+                // console.log(key, computerObj[key]);
+
+                if(typeof computerObj[key] !== "function"){
+                    console.log(key , computerObj[key]); // brand Dell
+                }
+            }
+
+            // Check properties name exists or not 
+
+            if("brand" in computerObj){
+                console.log('Yes , computer Obj has a brand keyname') //Yes , computer Obj has a brand keyname
+            }else{
+                console.log("No")
+            }
            
 
         </script>

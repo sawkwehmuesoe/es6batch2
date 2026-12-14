@@ -10,21 +10,56 @@
 
             // use strict with Constructor function
 
+            // Note :: without use strict -> class 
+                                        // => Method call (Mobile)
+                                        // => Function call (Mobile)
 
-            function Car(){
-                this.brand = function(){
+            // Note :: without use strict -> function 
+                                        // => Method call (Mobile)
+                                        // => Function call (window)
+            
+            // Note :: use strict -> class 
+                                    // => Method call (Mobile)
+                                    // => Function call (Mobile)
+
+            // Note :: use strict -> function 
+                                    // => Method call (Mobile)
+                                    // => Function call (undefined)                                     
+
+
+            // => use strict 
+
+            class Mobile{
+                brand = ()=>{
                     console.log(this);
                 }
             }
 
-            const carObj = new Car(); 
+            const mobileObj = new Mobile();
 
-            // Method Call 
-            carObj.brand();
+            // Method call 
+            mobileObj.brand();
 
             // Function call 
-            const getcarbrand = carObj.brand;
-            getcarbrand();
+            const getmobilebrand = mobileObj.brand;
+            getmobilebrand();
+
+
+
+            // function Car(){
+            //     this.brand = function(){
+            //         console.log(this);
+            //     }
+            // }
+
+            // const carObj = new Car(); 
+
+            // // Method Call 
+            // carObj.brand();
+
+            // // Function call 
+            // const getcarbrand = carObj.brand;
+            // getcarbrand();
 
 
             "use strict"
@@ -41,6 +76,7 @@
             // Method call 
             vehicleObj.brand(); // Vehicle
 
+            // Function call 
             const getvehiclebrand = vehicleObj.brand;
             getvehiclebrand(); // Window {window: Window, self: Window, document: document, name: '', location: Location, …}
 
@@ -51,3 +87,7 @@
         </script>
     </body>
 </html>
+
+ 
+<!-- 13WS  -->
+
