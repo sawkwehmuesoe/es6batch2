@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Access Modifiers</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // => Public Property & Methods 
+
+            class Student{
+                constructor(name,age){
+                    this.name = name;   // public property
+                    this.age = age;
+                }
+
+                // public method 
+                greet(){
+                    return `My name is ${this.name} . I am ${this.age} years old`;
+                }
+            }
+
+            class Employee extends Student{
+
+                constructor(name,age,jobtitle){
+                    super(name,age); // call the parent class constructor
+                    this.jobtitle = jobtitle; // additional public property
+                }
+
+                employeeinfo(){
+                    // return `${this.greet()}, My job title is ${this.jobtitle}`;
+                    return `My name is ${this.name} . I am ${this.age} years old, My job title is ${this.jobtitle}`;
+                }
+
+            }
+
+            const studentObj = new Student("Hsu Hsu",20);
+            console.log(studentObj); // Student {name: 'Hsu Hsu', age: 20}
+
+            console.log(studentObj.name); // Hsu Hsu
+            console.log(studentObj.age); // 20
+            console.log(studentObj.greet()); // My name is Hsu Hsu . I am 20 years old
+
+
+            const employeeObj = new Employee("Yu Yu",25,"Manager");
+            console.log(employeeObj.name); // Yu Yu
+            console.log(employeeObj.age) // 25 
+            console.log(employeeObj.greet()); // My name is Yu Yu . I am 25 years old
+            console.log(employeeObj.employeeinfo()); // My name is Yu Yu . I am 25 years old, My job title is Manager
+
+
+
+
+
+
+
+
+
+            // => Private Properties & Methods 
+
+
+            class BankAccount{
+                #balance; // private property 
+
+                constructor(name,balance){
+                    this.name = name;
+                    this.#balance = balance;
+                }
+
+                deposit(amount){
+                    this.#balance += amount;
+                }
+
+                getbalance(){
+                    return `Main Balance = ${this.#balance} USD`;
+                }
+            }
+
+
+            const bankaccountObj = new BankAccount("Tun Tun",1000);
+            console.log(bankaccountObj); // BankAccount {name: 'Tun Tun', #balance: 1000}
+
+            console.log(bankaccountObj.name)
+            // console.log(bankaccountObj.#balance) // Error 
+
+            console.log(bankaccountObj.getbalance()) // Main Balance = 1000 USD
+
+            bankaccountObj.deposit(800);
+            console.log(bankaccountObj.getbalance()); // Main Balance = 1800 USD 
+
+        
+            
+            // => Protected Properties & Methods
+            
+
+            class Vehicle{
+
+                constructor(brand,model,year){
+                    this.brand = brand;
+                    this.model = model;
+                    this._year = year;
+                }
+
+                getinfo(){
+                    return `${this.brand} ${this.model} ${this._year}`;
+                }
+
+            }
+
+            class Car extends Vehicle{
+
+                constructor(brand,model,year,engine){
+                    super(brand,model,year);
+                    this.engine = engine;
+                }
+
+                getdetailinfo(){
+                    // return `${this.getinfo()}, Engine is ${this.engine}`;
+
+                    return `${this.brand} ${this.model} ${this._year}, Engine is ${this.engine}`;
+                }
+
+            }
+
+            const carObj = new Car("Toyota","Crown",2025,"EV");
+            console.log(carObj); // Car {brand: 'Toyota', model: 'Crown', _year: 2025, engine: 'EV'}
+
+            console.log(carObj.getdetailinfo()); // Toyota Crown 2025, Engine is EV
+
+
+            console.log(carObj.brand); // Toyota
+            console.log(carObj.model); // Crown
+            console.log(carObj._year); // Not recommended
+
+
+        </script>
+    </body>
+</html>
+
+
+<!--
+Modifier        Syntax          Inside Class        Subclass        Outside Class    
+Public          this.name       Yes                 Yes             Yes 
+Private         #name           Yes                 No              No
+Protected       _name           Yes                 Yes             No
+-->
+
+ 
+<!-- 13WS  -->
+
