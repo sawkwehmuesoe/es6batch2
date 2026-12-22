@@ -8,6 +8,8 @@
 
         <script type="text/javascript">
 
+            import {produce} from "immer"
+
             // immutability in Object 
 
             // Method 1 
@@ -52,10 +54,30 @@
                 }
             }
 
-
             console.log(student);
             console.log(newstudent);
+
+
+            // with immer 
+            const newstudentbyimmer = produce(student,data=>{
+                data.name = "Kyipyar",
+                data.contact.city = "PyiOoLwin"
+            });
+
+
+            console.log(student)
+            console.log(newstudent)
+            console.log(newstudentbyimmer)
 
         </script>
     </body>
 </html>
+
+
+<!-- 
+https://immerjs.github.io/immer/
+npm install immer 
+
+
+node index.js
+ -->

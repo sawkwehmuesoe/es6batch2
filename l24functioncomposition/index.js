@@ -1,5 +1,5 @@
 import pkg from "lodash/fp.js";
-const {compose}= pkg; // Destructure compose from lodash
+const {compose,pipe}= pkg; // Destructure compose from lodash
 
 
 
@@ -13,18 +13,42 @@ const setmessage1 = (name)=>`Hello ${name}. Have a nice day`;
 
 const setmessage2 = (name)=> (message) => `Hello ${name}. ${message}`;
 
+const setmessage3 = (message)=> (name) => `Hello ${name}. ${message}`;
+
 
 // without lodash
-const rstone = setmessage1(setuppercase(removespace(username))); // Hello HSU LAE. Have a nice day
+const rstone = setmessage1(setuppercase(removespace(username))); // Hello HSU LAE. Have a nice day // executed from right to left
 // console.log(rstone);
 
 // without lodash
 const rsttwo = setmessage2(setuppercase(removespace(username)))('Have a nice day'); // Hello HSU LAE. Have a nice day
 console.log(rsttwo); // Hello friend!, How are you.
 
+
+
+
+
 // with lodash (using compose )
-const rstthree = compose(setmessage1,setuppercase,removespace);
+const rstthree = compose(setmessage1,setuppercase,removespace); // executed from right to left
 console.log(rstthree(username)); // Hello HSU LAE. Have a nice day
+
+
+
+
+// with lodash (using pipe )
+const rstfour = pipe(removespace,setuppercase,setmessage1); // executed from left to right
+console.log(rstfour(username)); // Hello HSU LAE. Have a nice day
+
+// with lodash (using compose )
+const rstfive = compose((name)=>setmessage2(name)("Nice to meet you."),setuppercase,removespace); // executed from right to left
+console.log(rstfive(username)); // Hello HSU LAE. Nice to meet you.
+
+// with lodash (using pipe )
+const rstsix = pipe(removespace,setuppercase,(name)=>setmessage2(name)("Nice to meet you")); // executed from left to right
+console.log(rstsix(username)); // Hello HSU LAE. Have a nice day
+
+const rstseven = pipe(removespace,setuppercase,setmessage3("Nice to meet you")); // executed from left to right
+console.log(rstseven(username)); // Hello HSU LAE. Nice to meet you
 
 
 

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>call , apply , bind Methods</title>
+    </head>
+    <body>
+        
+
+        <script type="text/javascript">
+
+            // => call() , apply()
+
+
+            const person = {name:"Kyaw Kyaw"};
+
+            function greet(){
+                console.log(`Hello , my name is ${this.name}`);
+            }
+
+            greet.call(person); // Hello , my name is Kyaw Kyaw
+            greet.apply(person); // Hello , my name is Kyaw Kyaw
+
+
+            // => call() , apply() with Argument 
+
+            const person1 = {name:"Su Su"}
+            const person2 = {name:"Hsu Hsu"}
+
+            function introduce(val1,msg){
+                console.log(`${val1}, my name is ${this.name}. ${msg}`);
+            }
+
+
+            introduce.call(person1,"Hello","Nice to meet you");
+            introduce.call(person2,"Hi","Have a great day!");
+
+            introduce.apply(person1,["Hello","Nice to meet you"]);
+            introduce.apply(person2,["Hi","Have a great day!"]);
+
+
+
+            const student = {
+                name:"Yamin",
+                age:18,
+                setage(){
+                    return this.age = 20
+                }
+            };
+
+            const staff = {
+                name:"Shwe Zin",
+                age:25
+            }
+
+
+            console.log(staff); 
+
+            student.setage.call(staff);
+
+            console.log(student);
+            console.log(staff);
+
+
+            student.setage.apply(staff);
+            console.log(staff); // {name: 'Shwe Zin', age: 20} 
+
+
+            // => call()  , apply()  with Constructor Function 
+
+
+            function Person(name,age){
+                this.name = name;
+                this.age = age;
+            }
+
+            function Student(name,age,city){
+                Person.call(this,name,age)
+                this.city = city;
+            }
+
+            function Employee(name,age,city){
+                Person.apply(this,[name,age]);
+                this.city = city;
+            }
+
+
+            const studentObj = new Student("Yamone",18,"Mandalay");
+            console.log(studentObj); // Student {name: 'Yamone', age: 18, city: 'Mandalay'}
+
+            const employeeObj = new Employee("Myint Mho",20,"Yangon");
+            console.log(employeeObj); // Employee {name: 'Myint Mho', age: 20, city: 'Yangon'}
+
+
+
+            // => bind()
+            // syntax 
+            // const fun = originalfunction.bind(thisArg,arg1,arg2,...);
+
+        </script>
+    </body>
+</html>
+
+
+
+
